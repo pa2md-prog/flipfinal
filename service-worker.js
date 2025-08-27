@@ -1,0 +1,33 @@
+const CACHE_NAME='flipbook-final-v1';
+const ASSETS=[
+  './index.html',
+  './manifest.json',
+  './styles.css',
+  './script.js',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/pages/page-001.jpg',
+  './assets/pages/page-002.jpg',
+  './assets/pages/page-003.jpg',
+  './assets/pages/page-004.jpg',
+  './assets/pages/page-005.jpg',
+  './assets/pages/page-006.jpg',
+  './assets/pages/page-007.jpg',
+  './assets/pages/page-008.jpg',
+  './assets/pages/page-009.jpg',
+  './assets/pages/page-010.jpg',
+  './assets/pages/page-011.jpg',
+  './assets/pages/page-012.jpg',
+  './assets/pages/page-013.jpg',
+  './assets/pages/page-014.jpg',
+  './assets/pages/page-015.jpg',
+  './assets/pages/page-016.jpg',
+  './assets/pages/page-017.jpg',
+  './assets/pages/page-018.jpg',
+  './assets/pages/page-019.jpg',
+  './assets/pages/page-020.jpg',
+  './assets/pages/page-021.jpg'
+];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
